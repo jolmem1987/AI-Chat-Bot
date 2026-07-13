@@ -1,0 +1,36 @@
+:root{
+  --olmem-accent:#0f766e;
+  --olmem-accent2:#0f172a;
+  --olmem-chat-width:380px;
+  --olmem-radius:18px;
+}
+#olmem-chatbot-root{position:fixed;bottom:22px;z-index:99999;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+#olmem-chatbot-root.right{right:22px}
+#olmem-chatbot-root.left{left:22px}
+#olmem-launcher{display:flex;align-items:center;gap:10px;background:transparent;border:0;cursor:pointer;padding:0}
+.olmem-launcher-text{background:#fff;border-radius:999px;padding:10px 14px;box-shadow:0 10px 28px rgba(15,23,42,.12);font-size:13px;font-weight:600;color:#0f172a}
+.olmem-launcher-circle{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--olmem-accent2),var(--olmem-accent));box-shadow:0 16px 34px rgba(15,23,42,.22)}
+#olmem-chatbox{position:absolute;bottom:82px;width:var(--olmem-chat-width);max-width:calc(100vw - 24px);background:#fff;border-radius:var(--olmem-radius);overflow:hidden;box-shadow:0 24px 64px rgba(15,23,42,.24);opacity:0;transform:translateY(18px) scale(.98);pointer-events:none;transition:.24s ease}
+#olmem-chatbox.open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+.olmem-header{display:flex;align-items:center;gap:12px;padding:16px;background:linear-gradient(135deg,var(--olmem-accent2),var(--olmem-accent));color:#fff}
+.olmem-header-copy{flex:1;min-width:0}.olmem-header-copy strong{display:block;font-size:15px}.olmem-header-copy span{display:block;font-size:12px;opacity:.85}
+.olmem-header-close{background:rgba(255,255,255,.14);border:0;color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:20px;line-height:1}
+.olmem-avatar-img,.olmem-avatar-fallback,.olmem-user-badge{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:0 0 34px}
+.olmem-avatar-img{object-fit:cover;background:#fff}.olmem-avatar-fallback{background:#e2e8f0;color:#0f172a;font-weight:700;font-size:12px}.olmem-user-badge{background:var(--olmem-accent);color:#fff;font-size:11px;font-weight:700}
+#olmem-messages{background:#f8fafc;max-height:420px;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.olmem-msg{display:flex;gap:10px;align-items:flex-end}.olmem-msg.user{flex-direction:row-reverse}
+.olmem-bubble{max-width:78%;padding:11px 13px;border-radius:16px;font-size:14px;line-height:1.5;color:#0f172a;background:#fff;box-shadow:0 4px 14px rgba(15,23,42,.06)}
+.olmem-msg.user .olmem-bubble{background:var(--olmem-accent);color:#fff}
+#olmem-suggestions{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;background:#f8fafc;border-top:1px solid #e2e8f0}
+.olmem-suggestion{background:#fff;border:1px solid #cbd5e1;border-radius:999px;padding:8px 12px;cursor:pointer;font-size:12px;color:#0f172a}.olmem-suggestion:hover{border-color:var(--olmem-accent);color:var(--olmem-accent)}
+.olmem-input-wrap{display:flex;gap:10px;align-items:flex-end;padding:14px;border-top:1px solid #e2e8f0;background:#fff}
+#olmem-input{flex:1;border:1px solid #cbd5e1;border-radius:14px;padding:11px 12px;font:inherit;resize:none;min-height:46px;max-height:120px}
+#olmem-send{border:0;background:var(--olmem-accent);color:#fff;padding:12px 14px;border-radius:12px;cursor:pointer;font-weight:700}
+#olmem-lead-form{padding:14px;border-top:1px solid #e2e8f0;background:#fff}
+.olmem-lead-intro{font-size:13px;color:#334155;margin-bottom:10px}
+#olmem-lead-form input{display:block;width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:12px;padding:10px 12px;margin:0 0 10px;font:inherit}
+.olmem-lead-actions{display:flex;gap:8px}.olmem-lead-actions button{border:0;border-radius:12px;padding:11px 12px;cursor:pointer;font-weight:700}.olmem-lead-actions button:first-child{background:var(--olmem-accent);color:#fff}.olmem-lead-actions button:last-child{background:#e2e8f0;color:#0f172a}
+.olmem-powered-line{padding:10px 14px;font-size:11px;color:#64748b;background:#fff;border-top:1px solid #e2e8f0}
+.olmem-dotty{display:inline-block;width:8px;height:8px;border-radius:50%;background:#94a3b8;margin-right:4px;animation:olmemdot 1s infinite ease-in-out}.olmem-dotty:nth-child(2){animation-delay:.15s}.olmem-dotty:nth-child(3){animation-delay:.3s}
+@keyframes olmemdot{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-5px)}}
+@media(max-width:640px){#olmem-chatbot-root.right,#olmem-chatbot-root.left{left:12px;right:12px}#olmem-chatbox{width:calc(100vw - 24px);right:0;left:0}#olmem-launcher{justify-content:flex-end;width:100%}}
